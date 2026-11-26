@@ -1,0 +1,7 @@
+__pycache__/
+data/
+koubai_sales_results.csv
+koubai_ratio_summary.csv
+koubai_estimate_summary.csv
+koubai_report.html
+koubai_notify.txt

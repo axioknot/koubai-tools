@@ -1,0 +1,13 @@
+{
+  "name": "koubai-tools",
+  "version": "0.1.0",
+  "description": "国税庁 公売情報サイトの公売物件情報と期間入札の入札結果（売却価額）を取得し、見積価額に対する売却価額の倍率を財産種別×地域で集計、可視化と通知文を作る",
+  "datasets_out": [
+    "koubai_listings"
+  ],
+  "steps": {
+    "collect": "python3 koubai_collect.py {ax}/data/sources/koubai",
+    "analyze": "python3 koubai_aggregate.py {ax}/data/sources/koubai {ax}/derived/koubai_sales_results.csv {ax}/derived/koubai_ratio_summary.csv",
+    "report": "python3 koubai_report.py {ax}/derived/koubai_sales_results.csv {ax}/derived/koubai_ratio_summary.csv {ax}/derived/koubai_report.html {ax}/derived/koubai_notify.txt"
+  }
+}
